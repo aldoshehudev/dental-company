@@ -5,15 +5,23 @@ export default {
     extend: {
       colors: {
         dental: {
-          blue: '#0EA5E9',
-          'dark-blue': '#3B82F6',
-          'light-blue': '#7DD3FC',
-          'sky': '#E0F2FE',
+          green: '#10B981',
+          'dark-green': '#059669',
+          'light-green': '#34D399',
+          'mint': '#F0FDF4',
+          'emerald': '#047857',
+          'pink': '#FFF5F5',
+          'lavender': '#FAF5FF',
+          'cream': '#FFFBEB',
+          'pastel-pink': '#FEE2E2',
+          'pastel-mint': '#DCFCE7',
+          'pastel-lavender': '#F3E8FF',
         },
       },
       backgroundImage: {
-        'gradient-dental': 'linear-gradient(135deg, #0EA5E9 0%, #3B82F6 100%)',
-        'gradient-dental-light': 'linear-gradient(135deg, #7DD3FC 0%, #0EA5E9 100%)',
+        'gradient-dental': 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+        'gradient-dental-light': 'linear-gradient(135deg, #34D399 0%, #10B981 100%)',
+        'gradient-mint': 'linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',

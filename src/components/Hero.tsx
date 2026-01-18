@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Shield, Clock } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const Hero = () => {
@@ -7,26 +7,16 @@ const Hero = () => {
 
   const content = {
     al: {
-      title: 'Buzëqeshja Juaj,',
-      titleHighlight: 'Prioriteti Ynë',
-      subtitle: 'Kujdes profesional dentar me teknologji moderne dhe staf të kualifikuar në Tiranë',
+      title: 'Kujdes Dentar',
+      titleHighlight: 'Pa Shqetësim',
+      subtitle: 'Buzëqeshja juaj është prioriteti ynë',
       cta: 'Rezervo Takimin',
-      features: [
-        { icon: Sparkles, text: 'Teknologji Moderne' },
-        { icon: Shield, text: 'Sigurim i Plotë' },
-        { icon: Clock, text: 'Orare Fleksibël' },
-      ],
     },
     en: {
-      title: 'Your Smile,',
-      titleHighlight: 'Our Priority',
-      subtitle: 'Professional dental care with modern technology and qualified staff in Tirana',
+      title: 'Seamless',
+      titleHighlight: 'Dental Care',
+      subtitle: 'Your smile is our priority',
       cta: 'Book Appointment',
-      features: [
-        { icon: Sparkles, text: 'Modern Technology' },
-        { icon: Shield, text: 'Full Insurance' },
-        { icon: Clock, text: 'Flexible Hours' },
-      ],
     },
   };
 
@@ -38,96 +28,62 @@ const Hero = () => {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center bg-gradient-to-br from-dental-sky via-white to-blue-50 overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
-      
-      <div className="absolute top-20 right-10 w-72 h-72 bg-dental-blue/10 rounded-full blur-3xl animate-pulse-slow"></div>
-      <div className="absolute bottom-20 left-10 w-96 h-96 bg-dental-light-blue/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: '1s' }}></div>
+    <section id="hero" className="relative h-screen flex items-center overflow-hidden">
+      {/* Full-screen background image */}
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1920&h=1080&fit=crop&crop=faces"
+          alt="Happy patient with beautiful smile"
+          className="w-full h-full object-cover"
+        />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60"></div>
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+      {/* Content overlay */}
+      <div className="relative z-10 w-full h-full flex flex-col justify-end p-6 md:p-12 lg:p-16 max-w-7xl mx-auto">
+        {/* Title and CTA at bottom left */}
+        <div className="mb-12">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            className="mb-8"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow-md mb-6"
-            >
-              <Sparkles className="w-5 h-5 text-dental-blue" />
-              <span className="text-sm font-medium text-gray-700">
-                {language === 'al' ? 'Mirë se vini në klinikën tonë' : 'Welcome to our clinic'}
-              </span>
-            </motion.div>
-
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            <h1 className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold text-white mb-4 leading-none">
               {content[language].title}
               <br />
-              <span className="gradient-text">{content[language].titleHighlight}</span>
+              {content[language].titleHighlight}
             </h1>
-
-            <p className="text-xl text-gray-600 mb-8">
+            <p className="text-2xl md:text-3xl text-white font-medium max-w-xl mt-6">
               {content[language].subtitle}
             </p>
-
-            <div className="flex flex-wrap gap-4 mb-8">
-              {content[language].features.map((feature, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + index * 0.1 }}
-                  className="flex items-center space-x-2 bg-white px-4 py-2 rounded-lg shadow-sm"
-                >
-                  <feature.icon className="w-5 h-5 text-dental-blue" />
-                  <span className="text-sm font-medium text-gray-700">{feature.text}</span>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={scrollToContact}
-              className="bg-gradient-dental text-white px-8 py-4 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all flex items-center space-x-2 group"
-            >
-              <span>{content[language].cta}</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </motion.button>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+          <motion.button
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={scrollToContact}
+            className="bg-white text-black px-12 py-5 rounded-full font-bold text-xl hover:bg-gray-100 transition-all flex items-center space-x-3 group shadow-2xl"
           >
-            <div className="relative w-full h-[500px] flex items-center justify-center">
-              <div className="absolute inset-0 bg-gradient-dental rounded-3xl transform rotate-6 opacity-10"></div>
-              <div className="relative bg-white rounded-3xl shadow-2xl p-8 w-full h-full flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-48 h-48 mx-auto mb-6 bg-gradient-dental rounded-full flex items-center justify-center shadow-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-32 h-32 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/>
-                      <path d="M8.5 8.5v.01"/>
-                      <path d="M16 15.5c-.5 0-1.5-.5-2-1.5"/>
-                      <path d="M15.5 8.5v.01"/>
-                    </svg>
-                  </div>
-                  <h3 className="text-3xl font-bold text-gray-900 mb-2">
-                    {language === 'al' ? 'Buzëqesh me Vetëbesim' : 'Smile with Confidence'}
-                  </h3>
-                  <p className="text-gray-600">
-                    {language === 'al' ? 'Shërbime dentare të klasit botëror' : 'World-class dental services'}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            <span>{content[language].cta}</span>
+            <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+          </motion.button>
         </div>
+
+        {/* 98% badge */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+          className="absolute top-28 right-6 md:right-12 bg-dental-green text-white px-8 py-4 rounded-3xl shadow-2xl"
+        >
+          <p className="text-4xl font-bold">98%</p>
+          <p className="text-base font-medium">{language === 'al' ? 'Kënaqësi' : 'Satisfaction'}</p>
+        </motion.div>
       </div>
     </section>
   );

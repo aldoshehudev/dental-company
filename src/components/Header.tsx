@@ -46,22 +46,21 @@ const Header = () => {
       transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-lg'
-          : 'bg-transparent'
+          ? 'bg-white/70 backdrop-blur-xl shadow-lg border-b border-white/20'
+          : 'bg-white/10 backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <motion.div
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.02 }}
             className="flex items-center space-x-2 cursor-pointer"
             onClick={() => scrollToSection('hero')}
           >
-            <div className="w-10 h-10 bg-gradient-dental rounded-lg flex items-center justify-center">
-              <span className="text-white text-2xl font-bold">D</span>
-            </div>
-            <span className="text-2xl font-bold gradient-text">
-              {language === 'al' ? 'Klinika Dentare' : 'Dental Clinic'}
+            <span className={`text-3xl font-bold transition-colors ${
+              isScrolled ? 'text-black' : 'text-white'
+            }`}>
+              SmileCare
             </span>
           </motion.div>
 
@@ -70,7 +69,11 @@ const Header = () => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-gray-700 hover:text-dental-blue transition-colors font-medium"
+                className={`transition-colors font-medium text-base ${
+                  isScrolled
+                    ? 'text-black hover:text-dental-green'
+                    : 'text-white hover:text-dental-light-green'
+                }`}
               >
                 {item.name}
               </button>
@@ -78,27 +81,29 @@ const Header = () => {
           </nav>
 
           <div className="hidden md:flex items-center space-x-4">
-            <div className="flex items-center space-x-2 text-sm text-gray-600">
-              <Phone className="w-4 h-4 text-dental-blue" />
-              <span>+355 69 XXX XXXX</span>
-            </div>
-            <div className="flex bg-gray-100 rounded-lg p-1">
+            <div className={`flex rounded-full p-1 ${
+              isScrolled ? 'bg-dental-mint' : 'bg-white/20 backdrop-blur-sm'
+            }`}>
               <button
                 onClick={() => setLanguage('al')}
-                className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                className={`px-5 py-2 rounded-full text-sm font-bold transition-all ${
                   language === 'al'
-                    ? 'bg-dental-blue text-white'
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-dental-green text-white shadow-md'
+                    : isScrolled
+                      ? 'text-gray-700 hover:text-black'
+                      : 'text-white hover:text-white/80'
                 }`}
               >
                 SQ
               </button>
               <button
                 onClick={() => setLanguage('en')}
-                className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                className={`px-5 py-2 rounded-full text-sm font-bold transition-all ${
                   language === 'en'
-                    ? 'bg-dental-blue text-white'
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-dental-green text-white shadow-md'
+                    : isScrolled
+                      ? 'text-gray-700 hover:text-black'
+                      : 'text-white hover:text-white/80'
                 }`}
               >
                 EN
@@ -108,7 +113,7 @@ const Header = () => {
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-gray-700"
+            className={`md:hidden p-2 ${isScrolled ? 'text-black' : 'text-white'}`}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -119,19 +124,43 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden pb-4 bg-white rounded-b-lg shadow-lg"
+            className="md:hidden pb-4 bg-white"
           >
-            <nav className="flex flex-col space-y-2">
+            <nav className="flex flex-col space-y-2 mb-4">
               {navItems[language].map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="text-left px-4 py-2 text-gray-700 hover:bg-dental-sky hover:text-dental-blue transition-colors"
+                  className="text-left px-4 py-3 text-black hover:bg-dental-mint rounded-xl transition-all font-semibold"
                 >
                   {item.name}
                 </button>
               ))}
             </nav>
+            <div className="px-4">
+              <div className="flex bg-dental-mint rounded-full p-1 w-full">
+                <button
+                  onClick={() => setLanguage('al')}
+                  className={`flex-1 py-2 rounded-full text-sm font-bold transition-all ${
+                    language === 'al'
+                      ? 'bg-dental-green text-white shadow-md'
+                      : 'text-gray-700'
+                  }`}
+                >
+                  SQ
+                </button>
+                <button
+                  onClick={() => setLanguage('en')}
+                  className={`flex-1 py-2 rounded-full text-sm font-bold transition-all ${
+                    language === 'en'
+                      ? 'bg-dental-green text-white shadow-md'
+                      : 'text-gray-700'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+            </div>
           </motion.div>
         )}
       </div>
